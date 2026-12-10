@@ -1,0 +1,14 @@
+# 보안 키 및 인증 파일 (절대 깃허브에 업로드 금지)
+*.pem
+*.key
+.env
+.env.*
+
+# Python 캐시 파일
+__pycache__/
+*.pyc
+*.pyo
+
+# OS 및 에디터 임시 파일
+.DS_Store
+Thumbs.db
