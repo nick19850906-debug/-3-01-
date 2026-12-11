@@ -1,77 +1,50 @@
 <!DOCTYPE html>
 <!--
   [실생활 비유]
-  아파트 단지(VPC) 1층 상가(Public Subnet)에 문을 연 우리 가게(EC2 + Nginx)의 '간판 겸 안내 화면'입니다.
-  외부 손님이 브라우저로 http://43.201.142.88 에 접속했을 때 가장 먼저 보게 되는 정적 웹 페이지입니다.
+  아파트 단지(VPC) 1층 상가(Public Subnet)에 문을 연 우리 가게(웹 서버)의 안내 간판입니다.
+  브라우저로 주소에 접속하면 가장 먼저 보이는 화면입니다.
 -->
 <html lang="ko">
 <head>
-  <!-- [1구역: 문서 기본 정보 및 반응형 화면 설정] -->
+  <!-- [1구역: 한글 깨짐 방지 및 화면 크기 맞춤 설정] -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello Cloud — Codyssey 3-1 Web Service</title>
+  <title>Hello Cloud — 내 첫 웹사이트</title>
   <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --ok-bg: #dcfce7;
-      --ok-ink: #166534;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; }
     body {
       margin: 0;
+      padding: 40px 16px;
       font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      background: #f5f7fb;
+      color: #1e293b;
       line-height: 1.6;
-      padding: 32px 16px;
     }
-    .wrap {
-      max-width: 820px;
+    .card {
+      max-width: 680px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 14px;
       padding: 28px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
     .badge {
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      background: var(--ok-bg);
-      color: var(--ok-ink);
+      background: #dcfce7;
+      color: #166534;
       font-weight: 700;
       font-size: 13px;
     }
-    h1 { margin: 12px 0 6px; font-size: 28px; }
-    p.lead { margin: 0 0 22px; color: var(--muted); }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 14px;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    th { background: #f8fafc; color: var(--muted); width: 32%; }
-    .actions {
-      margin-top: 22px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    h1 { margin: 12px 0 8px; font-size: 26px; }
+    p { margin: 0 0 18px; color: #475569; }
+    ul { padding-left: 20px; margin: 0 0 22px; }
+    li { margin-bottom: 6px; }
     a.btn {
       display: inline-block;
       text-decoration: none;
-      background: var(--accent);
+      background: #0284c7;
       color: #ffffff;
       padding: 10px 16px;
       border-radius: 8px;
@@ -81,28 +54,23 @@
   </style>
 </head>
 <body>
-  <!-- [2구역: 외부 접속 정상 응답 및 인프라 요약 카드] -->
-  <main class="wrap">
-    <span class="badge">200 OK · HTTP Port 80 Running</span>
-    <h1>Hello Cloud — Codyssey 3-1 Web Service</h1>
-    <p class="lead">
-      AWS 서울 리전(ap-northeast-2) 격리 네트워크(VPC + Public Subnet + IGW + Security Group) 위에 배포된 Nginx 웹 서비스입니다.
+  <!-- [2구역: 화면에 표시되는 안내 카드] -->
+  <main class="card">
+    <span class="badge">200 OK · 정상 실행 중</span>
+    <h1>Hello Cloud! 내 웹사이트가 열렸어요</h1>
+    <p>
+      네트워크(VPC · Subnet · IGW)와 문지기(Security Group)를 거쳐
+      웹 서버가 손님 요청에 정상 응답한 화면입니다.
     </p>
 
-    <!-- [3구역: 핵심 인프라 구성 요약표] -->
-    <table>
-      <tbody>
-        <tr><th>리전 (Region)</th><td>ap-northeast-2 (서울)</td></tr>
-        <tr><th>VPC / Subnet</th><td>vpc-0a301c10d4f8a1001 (10.0.0.0/16) / subnet-0a301c10d4f8b2002 (10.0.1.0/24)</td></tr>
-        <tr><th>Security Group</th><td>sg-0a301c10d4f8f6006 (HTTP 80: 0.0.0.0/0, SSH 22: 내 공인 IP /32)</td></tr>
-        <tr><th>컴퓨트 (EC2)</th><td>i-0a301c10d4f807007 (t3.micro, Nginx, Public IP: 43.201.142.88)</td></tr>
-        <tr><th>헬스체크 경로</th><td><code>GET /health</code> → <code>200 OK</code> (<code>OK</code>)</td></tr>
-      </tbody>
-    </table>
+    <!-- [3구역: 핵심 설정 요약] -->
+    <ul>
+      <li><strong>리전:</strong> AWS 서울 리전 (<code>ap-northeast-2</code>) 기준 설계</li>
+      <li><strong>보안 규칙:</strong> 웹(<code>80</code>번)만 전체 허용, SSH(<code>22</code>번)는 내 IP만 허용</li>
+      <li><strong>헬스체크:</strong> <code>GET /health</code> 요청 시 <code>200 OK</code> (<code>OK</code>) 반환</li>
+    </ul>
 
-    <div class="actions">
-      <a class="btn" href="/health">헬스체크(/health) 확인하기</a>
-    </div>
+    <a class="btn" href="/health">헬스체크(/health) 확인하기</a>
   </main>
 </body>
 </html>
